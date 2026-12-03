@@ -1,0 +1,22 @@
+{
+  "name": "phishing-url-analyzer",
+  "version": "1.0.0",
+  "description": "FastAPI MLOps pipeline for sandboxed phishing URL analysis",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest",
+    "lint": "eslint .",
+    "build": "docker build -f Dockerfile.api -t phishing-url-analyzer ."
+  },
+  "keywords": ["mlops", "phishing", "url-analysis", "browser-agent"],
+  "author": "Ayan Haseeb, Hamza Asghar, Izza Javed",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "eslint": "^8.55.0"
+  }
+}

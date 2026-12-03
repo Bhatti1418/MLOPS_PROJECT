@@ -1,0 +1,140 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m src.data.prepare --strict -i data/versioned/dataset.csv
+    deps:
+    - path: data/versioned/dataset.csv
+      hash: md5
+      md5: 769ba530b3629c4c2f9896abf642aefa
+      size: 56854345
+    - path: src/agent/features.py
+      hash: md5
+      md5: a5286578dfa4f3a69aeef04851e576c4
+      size: 3619
+    - path: src/data/prepare.py
+      hash: md5
+      md5: 2e7f812e0cc3638ff9f5ec30ce5b0d12
+      size: 8117
+    - path: src/ml/features.py
+      hash: md5
+      md5: 3207770959835929199ed8aaffc7c6e4
+      size: 4002
+    outs:
+    - path: data/metadata/dataset_meta.json
+      hash: md5
+      md5: f3c8ee1bf51bb290db806437b293f149
+      size: 645
+    - path: data/processed/urls_processed.csv
+      hash: md5
+      md5: 52758544c365936a4d20b5b386110fa5
+      size: 17177798
+  train:
+    cmd: python -m src.training.train
+    deps:
+    - path: data/metadata/dataset_meta.json
+      hash: md5
+      md5: f3c8ee1bf51bb290db806437b293f149
+      size: 645
+    - path: data/processed/urls_processed.csv
+      hash: md5
+      md5: 52758544c365936a4d20b5b386110fa5
+      size: 17177798
+    - path: src/agent/checks.py
+      hash: md5
+      md5: fc6a7520d879094afb9ceb71e6e74183
+      size: 7126
+    - path: src/agent/features.py
+      hash: md5
+      md5: a5286578dfa4f3a69aeef04851e576c4
+      size: 3619
+    - path: src/agent/reasoning.py
+      hash: md5
+      md5: e9f9244503f3373c19cc9856a2a064ca
+      size: 9651
+    - path: src/ml/features.py
+      hash: md5
+      md5: 3207770959835929199ed8aaffc7c6e4
+      size: 4002
+    - path: src/training/metrics.py
+      hash: md5
+      md5: be1a0a90193533e0102a2a3f31f4dc42
+      size: 537
+    - path: src/training/train.py
+      hash: md5
+      md5: f4077a0fefb64a6286bf07006d53df16
+      size: 13617
+    outs:
+    - path: models/index.json
+      hash: md5
+      md5: 5d298139d90a75542d2c7876d573174d
+      size: 2483
+    - path: models/model_bundle.joblib
+      hash: md5
+      md5: fb46ff0f927649e8d44b8679d23f00d3
+      size: 5933470
+    - path: models/reference_features.csv
+      hash: md5
+      md5: 1ca0af319db89abf45948cadcf08d489
+      size: 23511682
+    - path: models/registry/manifest.json
+      hash: md5
+      md5: 05dc70f88b6892f70b1f026acf9852d4
+      size: 1174
+    - path: models/registry/versions
+      hash: md5
+      md5: c60f5520ad41fe047c9b1526f01afb03.dir
+      size: 5933470
+      nfiles: 1
+    - path: reports/evaluation.json
+      hash: md5
+      md5: 7b7dae4d57c0196bbe41bf434d0d7ebb
+      size: 6264
+  raw_snapshot:
+    cmd: python -m src.data.snapshot
+    deps:
+    - path: data/raw/PhiUSIIL_Phishing_URL_Dataset.csv
+      hash: md5
+      md5: 769ba530b3629c4c2f9896abf642aefa
+      size: 56854345
+    - path: src/data/snapshot.py
+      hash: md5
+      md5: e77eebb4001083a8a0fe287aa574b0d5
+      size: 1726
+    outs:
+    - path: data/versioned/dataset.csv
+      hash: md5
+      md5: 769ba530b3629c4c2f9896abf642aefa
+      size: 56854345
+  rag_index:
+    cmd: python -m src.rag.pipeline build
+    deps:
+    - path: data/processed/urls_processed.csv
+      hash: md5
+      md5: 52758544c365936a4d20b5b386110fa5
+      size: 17177798
+    - path: data/rag_source/analysis_guide.md
+      hash: md5
+      md5: e896b97a9e73a17de03f8d942403ede4
+      size: 754
+    - path: requirements-runtime.txt
+      hash: md5
+      md5: 0fdd41bb27937a0e690208eb3079ca82
+      size: 289
+    - path: src/rag/pipeline.py
+      hash: md5
+      md5: 2d762f6dc765f189c02034ca6208d1a3
+      size: 13907
+    outs:
+    - path: data/rag/embedding_models
+      hash: md5
+      md5: 6bba1fcb9d95869328f936d92af652c4.dir
+      size: 91102799
+      nfiles: 7
+    - path: data/rag/index_manifest.json
+      hash: md5
+      md5: ede4fbfe05f389d47db52ab6b9c601bf
+      size: 659
+    - path: data/rag/semantic_vectors.sqlite3
+      hash: md5
+      md5: 132ee854f7e2875adf7ac47af1d333e7
+      size: 4444160
